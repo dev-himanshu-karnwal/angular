@@ -1,0 +1,15 @@
+<app-places-container title="Available Places">
+  @if(isFetching()) {
+  <div class="loader"></div>
+  } @else if (error()) {
+  <p class="fallback-text">{{ error() }}</p>
+  } @else if (places()) {
+  <ul
+    app-places
+    [places]="places()!"
+    (selectPlace)="onSelectPlace($event)"
+  ></ul>
+  } @else if (places()?.length === 0) {
+  <p class="fallback-text">Unfortunately, no places could be found.</p>
+  }
+</app-places-container>

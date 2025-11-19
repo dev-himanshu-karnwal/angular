@@ -1,0 +1,13 @@
+<main>
+  <app-learning-resources />
+
+  <hr />
+
+  <app-auth />
+
+  <p *appAuth="'admin'" class="protected-content admin">ADMIN DISPLAY</p>
+  <p *appAuth="'user'" class="protected-content authenticated">USER DISPLAY</p>
+  <p *appAuth="'guest'" class="protected-content unauthenticated">
+    GUEST DISPLAY
+  </p>
+</main>
